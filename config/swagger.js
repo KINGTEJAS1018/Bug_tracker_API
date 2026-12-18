@@ -16,6 +16,16 @@ const options = {
         description: 'Local development server'
       }
     ],
+    tags: [
+      { name: 'Auth', description: 'Core — Authentication (2 endpoints)' },
+      { name: 'Users', description: 'Core — Users (1 endpoint)' },
+      { name: 'Profile', description: 'Core — One-to-One Profile (2 endpoints)' },
+      { name: 'Projects', description: 'Core — Projects (5 endpoints)' },
+      { name: 'Bugs', description: 'Core — Bugs (5 endpoints)' },
+      { name: 'Project Members', description: 'Bonus — Project Members (3 endpoints)' },
+      { name: 'Tags', description: 'Bonus — Tags (2 endpoints)' },
+      { name: 'Comments', description: 'Bonus — Bug Comments (3 endpoints)' }
+    ],
     components: {
       securitySchemes: {
         bearerAuth: {
@@ -173,7 +183,15 @@ const options = {
       }
     }
   },
-  apis: [path.join(__dirname, '../routes/*.js').replace(/\\/g, '/')]
+  apis: [
+    path.join(__dirname, '../routes/authRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/userRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/profileRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/projectRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/bugRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/tagRoutes.js').replace(/\\/g, '/'),
+    path.join(__dirname, '../routes/commentRoutes.js').replace(/\\/g, '/')
+  ]
 };
 
 const swaggerSpec = swaggerJsdoc(options);
