@@ -16,10 +16,13 @@ const errorHandler = (err, req, res, next) => {
     return next(err);
   }
 
-  let statusCode = err.statusCode || 500;
+  let statusCode = err.statusCode || err.status || 500;
   let message = err.message || 'Internal server error';
 
-  if (err.name === 'CastError') {
+  if (err.type === 'entity.parse.failed') {
+    statusCode = 400;
+    message = 'Invalid JSON request body';
+  } else if (err.name === 'CastError') {
     statusCode = 400;
     message = `Invalid ${err.path}: ${err.value}`;
   } else if (err.code === 11000) {

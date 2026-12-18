@@ -160,17 +160,29 @@ router.get(
   [
     param('id').isMongoId().withMessage('Invalid project ID'),
     query('status')
-      .optional()
+      .optional({ values: 'falsy' })
       .isIn(['open', 'in-progress', 'resolved', 'closed'])
       .withMessage('Invalid status filter'),
     query('priority')
-      .optional()
+      .optional({ values: 'falsy' })
       .isIn(['low', 'medium', 'high', 'critical'])
       .withMessage('Invalid priority filter'),
-    query('assignee').optional().isMongoId().withMessage('Invalid assignee filter'),
-    query('tag').optional().isMongoId().withMessage('Invalid tag filter'),
-    query('page').optional().isInt({ min: 1 }).withMessage('page must be a positive integer'),
-    query('limit').optional().isInt({ min: 1 }).withMessage('limit must be a positive integer'),
+    query('assignee')
+      .optional({ values: 'falsy' })
+      .isMongoId()
+      .withMessage('Invalid assignee filter'),
+    query('tag')
+      .optional({ values: 'falsy' })
+      .isMongoId()
+      .withMessage('Invalid tag filter'),
+    query('page')
+      .optional({ values: 'falsy' })
+      .isInt({ min: 1 })
+      .withMessage('page must be a positive integer'),
+    query('limit')
+      .optional({ values: 'falsy' })
+      .isInt({ min: 1 })
+      .withMessage('limit must be a positive integer'),
     validate
   ],
   getBugs
