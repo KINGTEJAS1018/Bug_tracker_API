@@ -5,6 +5,7 @@ const userRoutes = require('./routes/userRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const bugRoutes = require('./routes/bugRoutes');
+const tagRoutes = require('./routes/tagRoutes');
 const { errorHandler } = require('./middleware/error');
 
 const app = express();
@@ -22,6 +23,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/projects/:id/bugs', bugRoutes);
+app.use('/api/tags', tagRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
