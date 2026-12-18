@@ -44,7 +44,7 @@ const updateMyProfile = async (req, res, next) => {
     const profile = await Profile.findOneAndUpdate(
       { user: req.user._id },
       { $set: updates, $setOnInsert: { user: req.user._id } },
-      { new: true, upsert: true, runValidators: true }
+      { returnDocument: 'after', upsert: true, runValidators: true }
     )
       .populate('user', 'name email role')
       .lean();

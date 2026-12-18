@@ -112,7 +112,7 @@ const updateProject = async (req, res, next) => {
     const project = await Project.findByIdAndUpdate(
       req.params.id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     )
       .populate('createdBy', 'name email role')
       .populate('members', 'name email role')
