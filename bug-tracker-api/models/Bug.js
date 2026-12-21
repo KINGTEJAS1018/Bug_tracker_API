@@ -47,7 +47,7 @@ const bugSchema = new mongoose.Schema(
     ]
   },
   {
-    timestamps: { createdAt: true, updatedAt: false },
+    timestamps: { createdAt: true, updatedAt: true },
     versionKey: false
   }
 );

@@ -58,9 +58,38 @@ const getProjects = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
+    const projectIds = projects.map((project) => project._id);
+    const stats = projectIds.length
+      ? await Bug.aggregate([
+          { $match: { project: { $in: projectIds } } },
+          {
+            $group: {
+              _id: '$project',
+              totalBugs: { $sum: 1 },
+              openBugs: {
+                $sum: { $cond: [{ $eq: ['$status', 'open'] }, 1, 0] }
+              }
+            }
+          }
+        ])
+      : [];
+
+    const statsMap = new Map(
+      stats.map((item) => [item._id.toString(), { totalBugs: item.totalBugs, openBugs: item.openBugs }])
+    );
+
+    const projectsWithStats = projects.map((project) => {
+      const counts = statsMap.get(project._id.toString()) || { totalBugs: 0, openBugs: 0 };
+      return {
+        ...project,
+        openBugsCount: counts.openBugs,
+        totalBugsCount: counts.totalBugs
+      };
+    });
+
     return res.status(200).json({
       success: true,
-      data: projects
+      data: projectsWithStats
     });
   } catch (error) {
     return next(error);
